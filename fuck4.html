@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile — Good Game</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="auth.js"></script>
+
+<style>
+:root{
+ --primary:#1a3a7a;
+ --success:#22c55e;
+ --light:#f8f9fa;
+ --border:#e5e7eb;
+}
+
+body{
+ font-family:Poppins;
+ background:var(--light);
+ margin:0;
+ animation:fadeIn .4s ease;
+}
+
+.container{
+ max-width:700px;
+ margin:60px auto;
+ background:white;
+ padding:40px;
+ border-radius:14px;
+ box-shadow:0 15px 40px rgba(0,0,0,.08);
+ text-align:center;
+}
+
+.avatar{
+ width:110px;
+ height:110px;
+ border-radius:50%;
+ margin:auto;
+ background:linear-gradient(135deg,#1a3a7a,#22c55e);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:2.2rem;
+ font-weight:700;
+ margin-bottom:20px;
+}
+
+input{
+ width:100%;
+ padding:12px;
+ margin:10px 0;
+ border:1px solid var(--border);
+ border-radius:8px;
+}
+
+button{
+ padding:12px 20px;
+ border:none;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:600;
+ margin-top:10px;
+}
+
+.save{
+ background:var(--success);
+ color:white;
+}
+
+.back{
+ background:var(--primary);
+ color:white;
+ margin-top:20px;
+}
+
+@keyframes fadeIn{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="avatar" id="avatar"></div>
+
+<h2>My Profile</h2>
+
+<input id="nameInput" placeholder="Your name">
+<input id="emailInput" disabled>
+
+<button class="save" onclick="saveProfile()">Save Changes</button>
+<br>
+<button class="back" onclick="goBack()">← Back to Store</button>
+
+</div>
+
+<script>
+const user = getCurrentUser();
+
+if(!user){
+    location.href="login.html";
+}
+
+document.getElementById("avatar").textContent =
+    user.name.charAt(0).toUpperCase();
+
+document.getElementById("nameInput").value = user.name;
+document.getElementById("emailInput").value = user.email;
+
+function saveProfile(){
+
+    const newName = document.getElementById("nameInput").value;
+
+    let users = JSON.parse(localStorage.getItem("users"));
+
+    const index = users.findIndex(u=>u.id===user.id);
+
+    users[index].name = newName;
+
+    localStorage.setItem("users",JSON.stringify(users));
+    localStorage.setItem("currentUser",JSON.stringify(users[index]));
+
+    alert("Profile updated ✅");
+    location.reload();
+}
+
+function goBack(){
+    document.body.style.opacity="0";
+    setTimeout(()=>location.href="fuck.html",300);
+}
+</script>
+
+</body>
+</html>
